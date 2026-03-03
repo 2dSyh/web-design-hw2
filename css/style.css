@@ -1,34 +1,69 @@
-body{
-  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 150%;
-}
+/* --- General Styles --- */
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   font-size: 110%; 
 }
-header {
-  background-color: #f8f9fa; 
+
+/* Skip to Main Content - simple styling to keep it functional */
+.skip-link {
+  position: absolute;
+  top: -40px; /* Hides it off-screen until tabbed */
+  left: 0;
+  background: #2c3e50;
+  color: white;
+  padding: 8px;
+  z-index: 100;
 }
-nav {
-  background-color: #e2e3e5; 
+
+.skip-link:focus {
+  top: 0; /* Shows it when the user tabs to it */
 }
-main {
-  background-color: #ffffff;
-  font-size: 1rem;
-}
-footer {
-  background-color: #343a40;
-  color: white; 
-}
-li {
+
+/* --- Navigation --- */
+/* li styling commented out as per instructions */
+/* li {
   display: inline-block; 
   width: 30%;            
+} */
+
+nav {
+  background-color: #e2e3e5; 
+  display: inline-block; /* Step 3 requirement */
+  width: 80%;            /* Step 3 requirement */
 }
-h1 {
-  text-align: center;
-  font-family: Georgia, serif;
-  color: #2c3e50;
+
+/* Descendant selector for the image in the nav */
+nav img {
+  width: 10% !important; /* Step 4 requirement */
+  position: relative; 
+  top: 20px;
 }
-p {
-  line-height: 1.6;
+
+/* --- Grid Layout (Neighborhood Page) --- */
+.grid {
+  display: grid;
+  grid-template-columns: 40% 40%; /* Step 5 requirement */
+  justify-content: center;       /* Step 7 requirement */
+  align-items: center;
+  row-gap: 20px;
 }
+
+/* Descendant selector for images ONLY in the grid */
+.grid img {
+  width: 100%; /* Step 6 requirement */
+}
+
+/* --- Flexbox Layout (Parks Page) --- */
+.flex {
+  display: flex;         /* Step 8 requirement */
+  flex-wrap: wrap;       /* Step 8 requirement */
+  justify-content: space-around; 
+  gap: 10px;
+}
+
+/* --- Original Styles kept for structure --- */
+header { background-color: #f8f9fa; }
+main { background-color: #ffffff; font-size: 1rem; }
+footer { background-color: #343a40; color: white; margin-top: 20px;}
+h1 { text-align: center; font-family: Georgia, serif; color: #2c3e50; }
+p { line-height: 1.6; padding: 10px; }
